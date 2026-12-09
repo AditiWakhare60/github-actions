@@ -1,6 +1,6 @@
 name: validate files
 on: 
-  push:
+  push
 Jobs:
  validate file:
   runson: ubuntu-latest
