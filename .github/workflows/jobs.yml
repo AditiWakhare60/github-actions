@@ -1,7 +1,9 @@
 name: jobs test
 on : 
- push:
- workflow_dispatch:
+ workflow_run:
+   workflows: ["First Workflow"]
+   types:
+     - completed
 jobs:
  validate-html:
   runs-on: ubuntu-latest
@@ -23,7 +25,7 @@ jobs:
   
  validate-code: 
   runs-on: ubuntu-latest
-  needs: [validate-html, validate-js]
+  
   steps:
      - name: checkout code
        uses: actions/checkout@v3
